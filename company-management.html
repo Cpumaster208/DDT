@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company Management - IPT Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark navbar-custom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-mortarboard-fill"></i> IPT Admin System</a>
+      <div class="d-flex align-items-center gap-3">
+        <form class="d-flex" role="search">
+          <input class="form-control form-control-sm" type="search" placeholder="Search..." style="border-radius: 0.5rem;">
+          <button class="btn btn-light btn-sm ms-2" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+        <div class="form-check form-switch" style="margin-right: 1rem;">
+          <input class="form-check-input" type="checkbox" id="themeToggle">
+          <label class="form-check-label text-white" for="themeToggle" style="font-size: 0.9rem;"><i class="bi bi-moon"></i></label>
+        </div>
+        <a href="#" class="text-white text-decoration-none"><i class="bi bi-person-circle"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row g-0">
+      <!-- Sidebar Navigation -->
+      <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light">
+        <div class="position-sticky pt-3">
+          <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="final-recommendation.html"><i class="bi bi-star-fill"></i> Final Recommendation</a></li>
+            <li class="nav-item"><a class="nav-link" href="industry-notifications.html"><i class="bi bi-chat-dots"></i> Notifications</a></li>
+            <li class="nav-divider"></li>
+            <li class="nav-item"><a class="nav-link" href="manage-students.html"><i class="bi bi-people"></i> Manage Students</a></li>
+            <li class="nav-item"><a class="nav-link" href="manage-university-supervisors.html"><i class="bi bi-mortarboard"></i> University Supervisors</a></li>
+            <li class="nav-item"><a class="nav-link" href="manage-industry-supervisors.html"><i class="bi bi-briefcase"></i> Industry Supervisors</a></li>
+            <li class="nav-item"><a class="nav-link active" href="company-management.html"><i class="bi bi-building"></i> Companies</a></li>
+            <li class="nav-divider"></li>
+            <li class="nav-item"><a class="nav-link" href="placements.html"><i class="bi bi-check-circle"></i> Placements</a></li>
+            <li class="nav-item"><a class="nav-link" href="assign-supervisors.html"><i class="bi bi-link"></i> Assign Supervisors</a></li>
+            <li class="nav-item"><a class="nav-link" href="deadlines.html"><i class="bi bi-calendar-event"></i> Deadlines</a></li>
+            <li class="nav-divider"></li>
+            <li class="nav-item"><a class="nav-link" href="academic-years.html"><i class="bi bi-calendar3"></i> Academic Setup</a></li>
+            <li class="nav-item"><a class="nav-link" href="assessment.html"><i class="bi bi-graph-up"></i> Assessment</a></li>
+            <li class="nav-item"><a class="nav-link" href="reports.html"><i class="bi bi-file-earmark-pdf"></i> Reports</a></li>
+            <li class="nav-item"><a class="nav-link" href="audit-logs.html"><i class="bi bi-shield-check"></i> Audit Logs</a></li>
+            <li class="nav-item"><a class="nav-link" href="announcements.html"><i class="bi bi-megaphone"></i> Announcements</a></li>
+            <li class="nav-item mt-3"><a class="nav-link" href="admin-profile.html"><i class="bi bi-person-circle"></i> Admin Profile</a></li>
+            <li class="nav-item"><a class="nav-link text-danger" href="#"><i class="bi bi-box-arrow-right"></i> Sign out</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+        <div class="page-header">
+          <h1><i class='bi bi-building'></i> Company Management</h1>
+          <p>Register and manage host companies</p>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="d-flex gap-2">
+                    <input id="cmSearch" class="form-control" placeholder="Search companies by name, industry, contact" style="min-width:320px;">
+                    <select id="cmIndustryFilter" class="form-select" style="max-width:220px;"><option value="">All Industries</option><option>Technology</option><option>Manufacturing</option><option>Finance</option><option>Healthcare</option></select>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <input type="file" id="cmImportFile" accept="text/csv" style="display:none">
+                    <button class="btn btn-outline-secondary" id="cmImportBtn"><i class="bi bi-upload"></i> Import CSV</button>
+                    <button class="btn btn-outline-secondary" id="cmExport"><i class="bi bi-download"></i> Export CSV</button>
+                    <button class="btn btn-danger" id="cmBulkDelete">Bulk Delete</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#companyModal"><i class="bi bi-plus-circle"></i> Add Company</button>
+                  </div>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle" id="cmTable">
+                    <thead>
+                      <tr>
+                        <th style="width:40px;"><input id="cmSelectAll" type="checkbox" aria-label="Select all"></th>
+                        <th>Company ID</th>
+                        <th>Company Name</th>
+                        <th>Industry</th>
+                        <th>Contact Person</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Placements</th>
+                        <th style="width:120px;">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Company Modal -->
+        <div class="modal fade" id="companyModal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="companyModalTitle">Add Company</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <form id="companyForm">
+                <div class="modal-body">
+                  <input type="hidden" id="cmId">
+                  <div class="mb-3">
+                    <label class="form-label">Company ID</label>
+                    <input id="cmCompanyId" class="form-control" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Company Name</label>
+                    <input id="cmName" class="form-control" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Industry</label>
+                    <input id="cmIndustry" class="form-control">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Contact Person</label>
+                    <input id="cmContact" class="form-control">
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label">Phone</label>
+                      <input id="cmPhone" class="form-control">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label">Email</label>
+                      <input id="cmEmail" type="email" class="form-control">
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                  <button type="submit" class="btn btn-primary">Save Company</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          <p class="mb-1"><strong>IPT Admin System</strong></p>
+          <small>&copy; 2026 University Education System.</small>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) themeToggle.addEventListener('change', (e) => { document.documentElement.classList.toggle('dark-theme', e.target.checked); });
+  </script>
+  <script src="js/company-management.js"></script>
+</body>
+</html>

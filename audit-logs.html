@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Audit Logs - IPT Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark navbar-custom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-mortarboard-fill"></i> IPT Admin System</a>
+      <div class="d-flex align-items-center gap-3">
+        <form class="d-flex" role="search">
+          <input class="form-control form-control-sm" type="search" placeholder="Search..." style="border-radius: 0.5rem;">
+          <button class="btn btn-light btn-sm ms-2" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+        <div class="form-check form-switch" style="margin-right: 1rem;">
+          <input class="form-check-input" type="checkbox" id="themeToggle">
+          <label class="form-check-label text-white" for="themeToggle" style="font-size: 0.9rem;"><i class="bi bi-moon"></i></label>
+        </div>
+        <a href="#" class="text-white text-decoration-none"><i class="bi bi-person-circle"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row g-0">
+      <!-- Sidebar Navigation -->
+      <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light">
+        <div class="position-sticky pt-3">
+          <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="final-recommendation.html"><i class="bi bi-star-fill"></i> Final Recommendation</a></li>
+            <li class="nav-item"><a class="nav-link" href="industry-notifications.html"><i class="bi bi-chat-dots"></i> Notifications</a></li>
+            <li class="nav-divider"></li>
+            <li class="nav-item"><a class="nav-link" href="manage-students.html"><i class="bi bi-people"></i> Manage Students</a></li>
+            <li class="nav-item"><a class="nav-link" href="manage-university-supervisors.html"><i class="bi bi-mortarboard"></i> University Supervisors</a></li>
+            <li class="nav-item"><a class="nav-link" href="manage-industry-supervisors.html"><i class="bi bi-briefcase"></i> Industry Supervisors</a></li>
+            <li class="nav-item"><a class="nav-link" href="company-management.html"><i class="bi bi-building"></i> Companies</a></li>
+            <li class="nav-divider"></li>
+            <li class="nav-item"><a class="nav-link" href="placements.html"><i class="bi bi-check-circle"></i> Placements</a></li>
+            <li class="nav-item"><a class="nav-link" href="assign-supervisors.html"><i class="bi bi-link"></i> Assign Supervisors</a></li>
+            <li class="nav-item"><a class="nav-link" href="deadlines.html"><i class="bi bi-calendar-event"></i> Deadlines</a></li>
+            <li class="nav-divider"></li>
+            <li class="nav-item"><a class="nav-link" href="academic-years.html"><i class="bi bi-calendar3"></i> Academic Setup</a></li>
+            <li class="nav-item"><a class="nav-link" href="assessment.html"><i class="bi bi-graph-up"></i> Assessment</a></li>
+            <li class="nav-item"><a class="nav-link" href="reports.html"><i class="bi bi-file-earmark-pdf"></i> Reports</a></li>
+            <li class="nav-item"><a class="nav-link active" href="audit-logs.html"><i class="bi bi-shield-check"></i> Audit Logs</a></li>
+            <li class="nav-item"><a class="nav-link" href="announcements.html"><i class="bi bi-megaphone"></i> Announcements</a></li>
+            <li class="nav-item mt-3"><a class="nav-link" href="admin-profile.html"><i class="bi bi-person-circle"></i> Admin Profile</a></li>
+            <li class="nav-item"><a class="nav-link text-danger" href="#"><i class="bi bi-box-arrow-right"></i> Sign out</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+        <div class="page-header">
+          <h1><i class='bi bi-shield-check'></i> System Audit Logs</h1>
+          <p>View and manage system activity logs for administrators.</p>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="d-flex gap-2">
+                    <input id="alSearch" type="search" class="form-control" placeholder="Search by user, action, or details" style="min-width:320px;">
+                    <select id="alUserFilter" class="form-select" style="max-width:200px;"><option value="">All Users</option></select>
+                    <select id="alActionFilter" class="form-select" style="max-width:200px;"><option value="">All Actions</option><option>Login</option><option>Logout</option><option>Create</option><option>Update</option><option>Delete</option></select>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary" id="alExport"><i class="bi bi-download"></i> Export CSV</button>
+                    <button class="btn btn-danger" id="alClear"><i class="bi bi-trash"></i> Clear Logs</button>
+                  </div>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle" id="alTable">
+                    <thead>
+                      <tr>
+                        <th style="width:120px;">Timestamp</th>
+                        <th style="width:140px;">User</th>
+                        <th style="width:120px;">Action</th>
+                        <th>Details</th>
+                        <th style="width:120px;">IP</th>
+                        <th style="width:100px;">Agent</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details Modal -->
+        <div class="modal fade" id="alDetailModal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Log Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body" id="alDetailBody">
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          <p class="mb-1"><strong>IPT Admin System</strong></p>
+          <small>&copy; 2026 University Education System.</small>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) themeToggle.addEventListener('change', (e) => { document.documentElement.classList.toggle('dark-theme', e.target.checked); });
+  </script>
+  <script src="js/audit-logs.js"></script>
+</body>
+</html>

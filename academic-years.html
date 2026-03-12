@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Academic Years / Semesters - IPT Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark navbar-custom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-mortarboard-fill"></i> IPT Admin System</a>
+      <div class="d-flex align-items-center gap-3">
+        <form class="d-flex" role="search">
+          <input class="form-control form-control-sm" type="search" placeholder="Search..." style="border-radius: 0.5rem;">
+          <button class="btn btn-light btn-sm ms-2" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+        <div class="form-check form-switch" style="margin-right: 1rem;">
+          <input class="form-check-input" type="checkbox" id="themeToggle">
+          <label class="form-check-label text-white" for="themeToggle" style="font-size: 0.9rem;"><i class="bi bi-moon"></i></label>
+        </div>
+        <a href="#" class="text-white text-decoration-none"><i class="bi bi-person-circle"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row g-0">
+      <!-- Sidebar Navigation -->
+      <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light">
+        <div class="position-sticky pt-3">
+          <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="final-recommendation.html"><i class="bi bi-star-fill"></i> Final Recommendation</a></li>
+            <li class="nav-item"><a class="nav-link" href="industry-notifications.html"><i class="bi bi-chat-dots"></i> Notifications</a></li>
+            <li class="nav-divider"></li>
+            <li class="nav-item"><a class="nav-link" href="manage-students.html"><i class="bi bi-people"></i> Manage Students</a></li>
+            <li class="nav-item"><a class="nav-link" href="manage-university-supervisors.html"><i class="bi bi-mortarboard"></i> University Supervisors</a></li>
+            <li class="nav-item"><a class="nav-link" href="manage-industry-supervisors.html"><i class="bi bi-briefcase"></i> Industry Supervisors</a></li>
+            <li class="nav-item"><a class="nav-link" href="company-management.html"><i class="bi bi-building"></i> Companies</a></li>
+            <li class="nav-divider"></li>
+            <li class="nav-item"><a class="nav-link" href="placements.html"><i class="bi bi-check-circle"></i> Placements</a></li>
+            <li class="nav-item"><a class="nav-link" href="assign-supervisors.html"><i class="bi bi-link"></i> Assign Supervisors</a></li>
+            <li class="nav-item"><a class="nav-link" href="deadlines.html"><i class="bi bi-calendar-event"></i> Deadlines</a></li>
+            <li class="nav-divider"></li>
+            <li class="nav-item"><a class="nav-link active" href="academic-years.html"><i class="bi bi-calendar3"></i> Academic Setup</a></li>
+            <li class="nav-item"><a class="nav-link" href="assessment.html"><i class="bi bi-graph-up"></i> Assessment</a></li>
+            <li class="nav-item"><a class="nav-link" href="reports.html"><i class="bi bi-file-earmark-pdf"></i> Reports</a></li>
+            <li class="nav-item"><a class="nav-link" href="audit-logs.html"><i class="bi bi-shield-check"></i> Audit Logs</a></li>
+            <li class="nav-item"><a class="nav-link" href="announcements.html"><i class="bi bi-megaphone"></i> Announcements</a></li>
+            <li class="nav-item mt-3"><a class="nav-link" href="admin-profile.html"><i class="bi bi-person-circle"></i> Admin Profile</a></li>
+            <li class="nav-item"><a class="nav-link text-danger" href="#"><i class="bi bi-box-arrow-right"></i> Sign out</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+        <div class="page-header">
+          <h1><i class='bi bi-calendar3'></i> Manage Academic Years / Semesters</h1>
+          <p>Configure academic years and semesters, set the active semester, and export or import academic year data.</p>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="d-flex gap-2">
+                    <input id="aySearch" type="search" class="form-control" placeholder="Search by year, semester or ID" style="min-width:260px;">
+                    <select id="ayFilter" class="form-select" style="max-width: 160px;">
+                      <option value="">All Semesters</option>
+                      <option value="Odd">Odd</option>
+                      <option value="Even">Even</option>
+                    </select>
+                    <div class="form-check d-flex align-items-center ms-2">
+                      <input id="showInactive" class="form-check-input" type="checkbox">
+                      <label class="form-check-label ms-2">Show Inactive</label>
+                    </div>
+                  </div>
+
+                  <div class="d-flex gap-2">
+                    <label class="btn btn-outline-secondary mb-0" for="importFile"><i class="bi bi-upload"></i> Import CSV</label>
+                    <input type="file" id="importFile" accept=".csv" class="d-none">
+                    <button class="btn btn-outline-secondary" id="exportCsv"><i class="bi bi-download"></i> Export CSV</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#yearModal"><i class="bi bi-plus-circle"></i> Add Academic Year</button>
+                  </div>
+                </div>
+
+                <div class="mb-2 d-flex justify-content-between align-items-center">
+                  <div>
+                    <button class="btn btn-sm btn-danger" id="bulkDelete"><i class="bi bi-trash"></i> Delete Selected</button>
+                    <button class="btn btn-sm btn-success ms-2" id="setActiveSelected"><i class="bi bi-check2-circle"></i> Set Selected Active</button>
+                  </div>
+                  <small class="text-muted">Tip: Click a row's <i class="bi bi-pencil"></i> to edit.</small>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle" id="ayTable" aria-describedby="ayHelp">
+                    <caption id="ayHelp" class="visually-hidden">List of academic years and semesters</caption>
+                    <thead>
+                      <tr>
+                        <th style="width:40px;"><input id="selectAll" type="checkbox" aria-label="Select all"></th>
+                        <th>Year ID</th>
+                        <th>Academic Year</th>
+                        <th>Semester</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Active</th>
+                        <th style="width:140px;">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add/Edit Modal -->
+        <div class="modal fade" id="yearModal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="yearModalTitle">Add Academic Year / Semester</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <form id="yearForm">
+                <div class="modal-body">
+                  <input type="hidden" id="ayId">
+                  <div class="mb-3">
+                    <label class="form-label">Academic Year</label>
+                    <input id="ayYear" type="text" class="form-control" placeholder="2025/2026" required>
+                    <div class="form-text">Format: YYYY/YYYY (e.g., 2025/2026)</div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Semester</label>
+                    <select id="aySemester" class="form-select" required>
+                      <option value="Odd">Odd</option>
+                      <option value="Even">Even</option>
+                    </select>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label">Start Date</label>
+                      <input id="ayStart" type="date" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label">End Date</label>
+                      <input id="ayEnd" type="date" class="form-control" required>
+                    </div>
+                  </div>
+                  <div class="form-check form-switch">
+                    <input id="ayActive" class="form-check-input" type="checkbox">
+                    <label class="form-check-label">Active</label>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                  <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          <p class="mb-1"><strong>IPT Admin System</strong></p>
+          <small>&copy; 2026 University Education System.</small>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // preserve existing theme toggle if present
+    const themeToggleEl = document.getElementById('themeToggle');
+    if (themeToggleEl) {
+      themeToggleEl.addEventListener('change', (e) => {
+        document.documentElement.classList.toggle('dark-theme', e.target.checked);
+      });
+    }
+  </script>
+  <script src="js/academic-years.js"></script>
+</body>
+</html>

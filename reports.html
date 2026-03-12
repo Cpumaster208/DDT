@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generate Reports - IPT Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark navbar-custom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-mortarboard-fill"></i> IPT Admin System</a>
+      <div class="d-flex align-items-center gap-3">
+        <form class="d-flex" role="search">
+          <input class="form-control form-control-sm" type="search" placeholder="Search..." style="border-radius: 0.5rem;">
+          <button class="btn btn-light btn-sm ms-2" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+        <div class="form-check form-switch" style="margin-right: 1rem;">
+          <input class="form-check-input" type="checkbox" id="themeToggle">
+          <label class="form-check-label text-white" for="themeToggle" style="font-size: 0.9rem;"><i class="bi bi-moon"></i></label>
+        </div>
+        <a href="#" class="text-white text-decoration-none"><i class="bi bi-person-circle"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row g-0">
+      <!-- Sidebar Navigation -->
+      <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light">
+        <div class="position-sticky pt-3">
+          <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="final-recommendation.html"><i class="bi bi-star-fill"></i> Final Recommendation</a></li>
+            <li class="nav-item"><a class="nav-link" href="industry-notifications.html"><i class="bi bi-chat-dots"></i> Notifications</a></li>
+            <li class="nav-divider"></li>
+            <li class="nav-item"><a class="nav-link" href="manage-students.html"><i class="bi bi-people"></i> Manage Students</a></li>
+            <li class="nav-item"><a class="nav-link" href="manage-university-supervisors.html"><i class="bi bi-mortarboard"></i> University Supervisors</a></li>
+            <li class="nav-item"><a class="nav-link" href="manage-industry-supervisors.html"><i class="bi bi-briefcase"></i> Industry Supervisors</a></li>
+            <li class="nav-item"><a class="nav-link" href="company-management.html"><i class="bi bi-building"></i> Companies</a></li>
+            <li class="nav-divider"></li>
+            <li class="nav-item"><a class="nav-link" href="placements.html"><i class="bi bi-check-circle"></i> Placements</a></li>
+            <li class="nav-item"><a class="nav-link" href="assign-supervisors.html"><i class="bi bi-link"></i> Assign Supervisors</a></li>
+            <li class="nav-item"><a class="nav-link" href="deadlines.html"><i class="bi bi-calendar-event"></i> Deadlines</a></li>
+            <li class="nav-divider"></li>
+            <li class="nav-item"><a class="nav-link" href="academic-years.html"><i class="bi bi-calendar3"></i> Academic Setup</a></li>
+            <li class="nav-item"><a class="nav-link" href="assessment.html"><i class="bi bi-graph-up"></i> Assessment</a></li>
+            <li class="nav-item"><a class="nav-link active" href="reports.html"><i class="bi bi-file-earmark-pdf"></i> Reports</a></li>
+            <li class="nav-item"><a class="nav-link" href="audit-logs.html"><i class="bi bi-shield-check"></i> Audit Logs</a></li>
+            <li class="nav-item"><a class="nav-link" href="announcements.html"><i class="bi bi-megaphone"></i> Announcements</a></li>
+            <li class="nav-item mt-3"><a class="nav-link" href="admin-profile.html"><i class="bi bi-person-circle"></i> Admin Profile</a></li>
+            <li class="nav-item"><a class="nav-link text-danger" href="#"><i class="bi bi-box-arrow-right"></i> Sign out</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+        <div class="page-header">
+          <h1><i class='bi bi-file-earmark-pdf'></i> Advanced Reporting & Analytics</h1>
+          <p>Generate comprehensive reports, track metrics, and export data</p>
+        </div>
+
+        <!-- Metrics Dashboard -->
+        <div class="row mb-4">
+          <div class="col-md-3 mb-3">
+            <div class="card text-center" style="border-left: 4px solid #6366F1;">
+              <div class="card-body">
+                <h6 class="card-title text-muted">Reports Generated</h6>
+                <h2 class="card-text" id="metricReports">0</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-3">
+            <div class="card text-center" style="border-left: 4px solid #10B981;">
+              <div class="card-body">
+                <h6 class="card-title text-muted">Placements Rate</h6>
+                <h2 class="card-text" id="metricPlacementRate">0%</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-3">
+            <div class="card text-center" style="border-left: 4px solid #F59E0B;">
+              <div class="card-body">
+                <h6 class="card-title text-muted">Avg. Salary</h6>
+                <h2 class="card-text" id="metricAvgSalary">$0</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 mb-3">
+            <div class="card text-center" style="border-left: 4px solid #8B5CF6;">
+              <div class="card-body">
+                <h6 class="card-title text-muted">Total Students</h6>
+                <h2 class="card-text" id="metricStudents">0</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-8">
+            <div class="card">
+              <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-funnel"></i> Advanced Report Builder</h5>
+              </div>
+              <div class="card-body">
+                <form id="reportForm">
+                  <div class="row mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Report Type</label>
+                      <select id="reportType" class="form-select" required>
+                        <option value="">-- Select Report --</option>
+                        <option value="placement-summary">Placement Summary</option>
+                        <option value="student-performance">Student Performance</option>
+                        <option value="supervisor-workload">Supervisor Workload</option>
+                        <option value="company-analytics">Company Analytics</option>
+                        <option value="salary-analysis">Salary Analysis</option>
+                        <option value="assessment-results">Assessment Results</option>
+                        <option value="department-stats">Department Statistics</option>
+                        <option value="placement-trends">Placement Trends</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Department Filter</label>
+                      <select id="reportDept" class="form-select">
+                        <option value="">All Departments</option>
+                        <option>Computer Science</option>
+                        <option>Information Technology</option>
+                        <option>Software Engineering</option>
+                        <option>Data Science</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-4">
+                      <label class="form-label">Start Date</label>
+                      <input id="startDate" type="date" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">End Date</label>
+                      <input id="endDate" type="date" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">Export Format</label>
+                      <select id="reportFormat" class="form-select">
+                        <option>CSV</option>
+                        <option>PDF</option>
+                        <option>Excel</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-eye"></i> Preview Report</button>
+                    <button type="button" class="btn btn-success" id="exportBtn"><i class="bi bi-download"></i> Export</button>
+                    <button type="button" class="btn btn-info" id="saveReportBtn"><i class="bi bi-bookmark"></i> Save Report</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card">
+              <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-bookmark"></i> Saved Reports</h5>
+              </div>
+              <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                <div id="savedReportsList">
+                  <p class="text-muted text-center">No saved reports yet</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                  <h5 class="mb-0">Report Preview & Analytics</h5>
+                  <div class="btn-group" id="previewToggle">
+                    <button class="btn btn-sm btn-outline-secondary active" data-view="table"><i class="bi bi-table"></i> Table</button>
+                    <button class="btn btn-sm btn-outline-secondary" data-view="stats"><i class="bi bi-bar-chart"></i> Statistics</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div id="reportPreview" style="display:none;" class="table-responsive">
+                  <table class="table table-sm table-hover" id="previewTable">
+                    <thead></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div id="reportStats" style="display:none;" class="row">
+                  <div id="statsContent"></div>
+                </div>
+                <div id="noPreview" class="text-center text-muted py-5">
+                  <i class="bi bi-file-earmark" style="font-size: 3rem;"></i>
+                  <p class="mt-2">Generate a report to see preview</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          <p class="mb-1"><strong>IPT Admin System</strong></p>
+          <small>&copy; 2026 University Education System.</small>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) themeToggle.addEventListener('change', (e) => { document.documentElement.classList.toggle('dark-theme', e.target.checked); });
+  </script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
